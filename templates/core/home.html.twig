@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}SaaS — начало работы{% endblock %}
+
+{% block body %}
+    <div class="page-header d-print-none">
+        <div class="container-xl">
+            <h1 class="page-title">Начало работы</h1>
+        </div>
+    </div>
+    <div class="page-body">
+        <div class="container-xl">
+            <div class="card" data-testid="core-ready">
+                <div class="card-body">
+                    <div class="mb-3"><span class="badge bg-success-lt">Symfony запущен</span></div>
+                    <h2 class="card-title">Базовое приложение SaaS</h2>
+                    <p class="text-secondary mb-0">Каркас приложения работает. Подключение базы данных, авторизация и аналитические модули будут добавлены отдельными этапами.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

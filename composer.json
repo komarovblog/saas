@@ -1,0 +1,29 @@
+{
+  "name": "komarovblog/saas",
+  "type": "project",
+  "description": "Marketing analytics SaaS",
+  "require": {
+    "php": "^8.5",
+    "ext-ctype": "*",
+    "ext-iconv": "*",
+    "symfony/console": "7.4.*",
+    "symfony/dotenv": "7.4.*",
+    "symfony/framework-bundle": "7.4.*",
+    "symfony/runtime": "7.4.*",
+    "symfony/twig-bundle": "7.4.*",
+    "symfony/yaml": "7.4.*"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "symfony/runtime": true
+    },
+    "sort-packages": true
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}

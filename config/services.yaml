@@ -1,0 +1,7 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\Module\Core\UI\HomeController:
+        tags: ['controller.service_arguments']

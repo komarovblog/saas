@@ -1,0 +1,4 @@
+core_home:
+    path: /
+    controller: App\Module\Core\UI\HomeController
+    methods: [GET]

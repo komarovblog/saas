@@ -22,3 +22,7 @@
 *.sql.gz
 *.dump
 /.runtime/
+
+# Local Open Server project configuration and installed frontend assets
+/.osp/
+/public/assets/tabler/
