@@ -13,20 +13,12 @@
 
 ## ТЕКУЩАЯ КОНТРОЛЬНАЯ ТОЧКА — DEV-001A (CORE)
 
-07.12.2026. Пользователь сообщил, что проект saas в Open Server создан и окружение работает. DEV-000 принят по сообщению владельца; фактический вывод версий не предоставлен. В development добавлен исходный каркас Symfony 7.4 с Twig и статической оболочкой Tabler 1.7.5. Это реализация исходного кода, не подтверждение локального запуска. База и бизнес-модули не создавались. Composer lock ещё не сформирован: первый install должен разрешить зависимости в целевом окружении; сохранить проверенный composer.lock в Git отдельной небольшой итерацией. Не менять main и shop.
+08.12.2026. Пользователь исправил локальную привязку Git: C:\OSPanel\home\saas.local заново клонирован из saas, ветка development, настройки .osp сохранены. Старая локальная папка сохранена вне home; не удалять автоматически. Open Server Panel 6.5.1, PHP-8.5, Apache. Пользователь прислал фактический вывод: PASS: Symfony HTTP /, Twig and local Tabler CSS; PASS: DEV-001A local bootstrap and smoke checks. Коммит каркаса c0ece1f. Подтверждены Composer install/check-platform-reqs, CLI, Twig lint, HTTP smoke через Kernel и наличие локального CSS по сценарному результату. Отдельная браузерная проверка Apache не подтверждена; версия PostgreSQL и его доступность ещё не проверены. Composer.lock создан локально установкой; в Git пока отсутствует. Исходный каркас принят на уровне проверок сценария, завершение фиксации зависимостей — текущий шаг. Базы и бизнес-модули не создавались.
 
-## ТЕКУЩАЯ ЗАДАЧА — DEV-001A
+## ТЕКУЩАЯ ЗАДАЧА — DEV-001A, фиксация зависимостей
 
-Вход: PHP 8.5, Composer, Open Server и пустая независимая рабочая папка saas, web root public/. Выход: HTTP GET / с Twig-страницей готовности, CLI bin/console и локальный CSS Tabler. CORE — инфраструктура, без зависимостей от будущих модулей, без БД/авторизации/пустых разделов. Разрешены composer.json/lock, .env.example, .gitignore, src/Kernel.php, src/Module/Core/UI, config/, public/, templates/, bin/setup.cmd, bin/console и tests/Core. Локальные .env/.osp/vendor/var/Tabler не коммитить. Tabler CSS загружается локально при установке с фиксированного адреса пакета @tabler/core@1.7.5 (MIT; upstream https://github.com/tabler/tabler), не через CDN во время работы страницы. JS и остальные ресурсы добавлять только при необходимости.
-
-Из корня saas в Windows CMD консоли Open Server:
-
-```cmd
-git pull --ff-only origin development && bin\setup.cmd
-````
-
-Сценарий не удаляет файлы или БД, не перезаписывает существующий .env. Проверки: Composer validate/install/check-platform-reqs, CLI Symfony, lint Twig, HTTP smoke через Kernel и наличие локального CSS. Открыть saas.local в браузере для проверки Apache и отображения. Первый запуск создаёт composer.lock; после успешной проверки закрепить его в Git. PASS не ставить без результата. PHP/Composer и реальный Apache в окружении владельца здесь не запускались; полный локальный результат ожидается.
+Из корня C:\OSPanel\home\saas.local в CMD: git pull --ff-only origin development && git add -- composer.lock && git commit --only -m "build: lock verified Symfony dependencies" -- composer.lock && git push origin development. Фиксировать только composer.lock, не .env, .osp и прочие локальные файлы. После push проверить наличие lock в репозитории и согласованность с composer.json. Открыть http://saas.local для проверки отображения через Apache. При ошибке не применять reset/force, прислать вывод. Shop и MiniMarket не изменять.
 
 ## СЛЕДУЮЩАЯ ЗАДАЧА — DEV-001B (CORE)
 
-Только после принятия DEV-001A: отдельные PostgreSQL dev/test, проверка подключения и безопасного миграционного механизма. DEV-001C — контроль архитектурных границ, тесты, CI. Не строить бизнес-модули до готовности CORE.
+Подготовка PostgreSQL: проверить доступность модуля сервера и PDO PostgreSQL, фактическую версию, хост/порт. Две отдельные БД saas и saas_test, отдельный пользователь saas_app с правами на свои базы, без SUPERUSER/CREATEDB и доступа к данным других проектов. Создание БД и роли выполняется локально администратором PostgreSQL, только после проверки, что эти имена не заняты; не удалять и не переинициализировать существующие базы. Секреты не присылать и не коммитить. Подключение через Doctrine и локальную конфигурацию, проверки текущей БД и подключения, безопасный миграционный механизм без бизнес-таблиц. DEV-001C — архитектурные проверки, тесты, CI. До проверки DEV-001B не переходить к бизнес-модулям.
